@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synchrony Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#F7F7F7;--white:#FFFFFF;--dark:#1A1A1A;--charcoal:#3D3D3D;--yellow:#F5A800;--yellow-light:#FFF3CC;--green:#16A34A;--green-light:#DCFCE7;--red:#DC2626;--red-light:#FEE2E2;--blue:#2563EB;--blue-light:#DBEAFE;--purple:#7C3AED;--purple-light:#F3E8FF;--muted:#6B7280;--border:#E5E7EB}
+body{background:var(--bg);font-family:'Sora',sans-serif;font-size:14px;color:var(--charcoal);min-height:100vh}
+.screen{display:none;min-height:100vh;flex-direction:column}.screen.active{display:flex}
+header{background:var(--dark);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-bars{display:flex;align-items:flex-end;gap:3px;height:20px}
+.logo-bars span{display:block;background:var(--yellow);border-radius:1px}
+.logo-bars span:nth-child(1){width:4px;height:8px}.logo-bars span:nth-child(2){width:4px;height:14px}.logo-bars span:nth-child(3){width:4px;height:20px}
+.logo-name{font-size:16px;font-weight:600;color:var(--white)}.logo-name em{color:var(--yellow);font-style:normal}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--dark)}
+.bottom-nav{background:var(--white);border-top:1px solid var(--border);display:flex;position:sticky;bottom:0;z-index:50}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;cursor:pointer;gap:4px;color:#9CA3AF;transition:color 0.2s}.nav-item.active{color:var(--yellow)}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-item span{font-size:10px;font-weight:500}
+.page-content{flex:1;overflow-y:auto;padding:16px}
+.section-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card{background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--border)}
+.btn{border:none;border-radius:8px;padding:12px 20px;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s}
+.btn-primary{background:var(--yellow);color:var(--dark)}.btn-primary:hover{background:#D97706}
+.ibox{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ibox svg{width:18px;height:18px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+
+/* ONBOARDING */
+#ob{background:var(--dark);align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+.ob-bars{display:flex;align-items:flex-end;gap:5px;height:40px;justify-content:center;margin-bottom:12px}
+.ob-bars span{display:block;background:var(--yellow);border-radius:2px}
+.ob-bars span:nth-child(1){width:8px;height:16px}.ob-bars span:nth-child(2){width:8px;height:28px}.ob-bars span:nth-child(3){width:8px;height:40px}
+.ob-feats{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin:28px 0}
+.ob-feat{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;text-align:left}
+.ob-fi{width:40px;height:40px;background:rgba(245,168,0,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ob-fi svg{width:20px;height:20px;stroke:var(--yellow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ob-feat strong{display:block;font-size:13px;color:var(--white);margin-bottom:2px}.ob-feat span{font-size:11px;color:#9CA3AF}
+.ob-go{background:var(--yellow);color:var(--dark);border:none;border-radius:12px;padding:16px;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%;max-width:360px}
+
+/* HOME */
+.hero{background:var(--dark);border-radius:16px;padding:20px;margin-bottom:16px}
+.hero h2{font-size:15px;font-weight:600;color:var(--white);margin-bottom:2px}
+.hero .addr{font-size:12px;color:#9CA3AF;margin-bottom:16px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hstat{background:rgba(255,255,255,0.07);border-radius:8px;padding:12px}
+.hstat .lbl{font-size:10px;color:#9CA3AF;margin-bottom:4px}
+.hstat .val{font-size:20px;font-weight:700;color:var(--white)}
+.hstat .sub{font-size:10px;color:#9CA3AF;margin-top:2px}
+.dbadge{background:var(--yellow);color:var(--dark);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700}
+.qas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.qa{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qa:hover{border-color:var(--yellow);background:var(--yellow-light)}
+.qa svg{width:22px;height:22px;stroke:var(--yellow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qa .ql{font-size:11px;font-weight:500;color:var(--charcoal)}
+.aitem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.aitem:last-child{border-bottom:none}
+.aitem .ibox svg{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.an{font-size:13px;font-weight:500;color:var(--charcoal)}.ad{font-size:11px;color:var(--muted);margin-top:2px}.aa{font-size:13px;font-weight:600;margin-left:auto}
+
+/* BILLS */
+.bsum{background:var(--dark);border-radius:16px;padding:18px;margin-bottom:16px}
+.bsum h3{font-size:13px;color:#9CA3AF;margin-bottom:4px}.bsum .tot{font-size:36px;font-weight:700;color:var(--white);line-height:1}
+.bsum .mo{font-size:11px;color:#9CA3AF;margin-top:4px;margin-bottom:16px}
+.bprog{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}.bprog-f{height:100%;background:var(--yellow);border-radius:3px}
+.bprog-t{display:flex;justify-content:space-between;margin-top:6px}.bprog-t span{font-size:10px;color:#9CA3AF}
+.bitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.bitem:last-child{border-bottom:none}
+.bitem .ibox svg{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bn{font-size:13px;font-weight:500}.bd{font-size:11px;color:var(--muted);margin-top:2px}
+.bamt{font-size:15px;font-weight:700;margin-left:auto;text-align:right}.bst{font-size:10px;margin-top:2px;text-align:right}
+
+/* SPLIT */
+.shero{background:var(--dark);border-radius:16px;padding:20px;margin-bottom:16px}
+.shero h3{font-size:13px;color:#9CA3AF;margin-bottom:4px}.shero .samt{font-size:40px;font-weight:700;color:var(--white);line-height:1;margin-bottom:16px}
+.smem{display:flex;align-items:center;gap:12px;padding:6px 0}
+.savt{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.sname{font-size:13px;font-weight:500;color:var(--white);flex:1}.sshare{font-size:13px;font-weight:700;color:var(--yellow)}
+.sdiv{height:1px;background:rgba(255,255,255,0.08);margin:6px 0}
+.sbar{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;margin-top:4px}.sbf{height:100%;border-radius:2px}
+.sopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.sopt{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;text-align:center}
+.sopt:hover,.sopt.selected{border-color:var(--yellow);background:var(--yellow-light)}
+.sopt svg{width:24px;height:24px;stroke:var(--yellow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.sopt .st{font-size:12px;font-weight:600;color:var(--charcoal)}.sopt .sd{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* SCORE */
+.vcard{background:var(--dark);border-radius:12px;padding:16px;margin-bottom:12px}
+.vtag{display:inline-block;background:rgba(245,168,0,0.2);color:var(--yellow);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px;letter-spacing:1px}
+.vtext{font-size:13px;color:#D1D5DB;line-height:1.6}
+.ring-wrap{display:flex;justify-content:center;margin:8px 0 16px}
+.scats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.scat{background:var(--white);border-radius:10px;padding:12px;border:1px solid var(--border)}
+.scn{font-size:11px;color:var(--muted);margin-bottom:6px}.scv{font-size:16px;font-weight:700;margin-bottom:4px}
+.scbar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}.scbf{height:100%;border-radius:2px}
+.sigrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}.sigrow:last-child{border-bottom:none}
+.sigdot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.siglbl{font-size:12px;font-weight:600;margin-bottom:2px}.sigbod{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="ob">
+  <div class="ob-bars"><span></span><span></span><span></span></div>
+  <div style="font-size:28px;font-weight:700;color:var(--white)">Synchrony <span style="color:var(--yellow)">Living</span></div>
+  <div style="font-size:13px;color:#9CA3AF;font-style:italic;margin-top:6px">Living Made Simple</div>
+  <div class="ob-feats">
+    <div class="ob-feat"><div class="ob-fi"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><strong>Bill Tracking</strong><span>All housing bills in one place</span></div></div>
+    <div class="ob-feat"><div class="ob-fi"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><strong>Split Payments</strong><span>Flexible splits that prevent defaults</span></div></div>
+    <div class="ob-feat"><div class="ob-fi"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><strong>Property Score</strong><span>AI-powered financial health score</span></div></div>
+    <div class="ob-feat"><div class="ob-fi"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><strong>Landlord Connect</strong><span>Direct communication and payments</span></div></div>
+  </div>
+  <button class="ob-go" onclick="showMain()">Get Started</button>
+  <div style="margin-top:14px;font-size:11px;color:#555">Demo pre-loaded · 123 Maple St, Stamford CT</div>
+</div>
+
+<div class="screen" id="app">
+  <header>
+    <div class="logo"><div class="logo-bars"><span></span><span></span><span></span></div><div class="logo-name">Synchrony <em>Living</em></div></div>
+    <div style="display:flex;align-items:center;gap:8px"><div style="font-size:12px;color:#9CA3AF">Hi, Alex</div><div class="avatar">AZ</div></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="tab-home" class="page-content">
+    <div class="hero">
+      <h2>123 Maple Street, Unit 4B</h2>
+      <div class="addr">Stamford, CT 06902 · 2bd / 1ba</div>
+      <div class="hgrid">
+        <div class="hstat"><div class="lbl">Monthly Rent</div><div class="val">$2,400</div><div class="sub">Due in <span class="dbadge">6 days</span></div></div>
+        <div class="hstat"><div class="lbl">Total Bills</div><div class="val">$3,140</div><div class="sub">This month</div></div>
+        <div class="hstat"><div class="lbl">Your Share</div><div class="val">$1,570</div><div class="sub">50/50 split</div></div>
+        <div class="hstat"><div class="lbl">Prop Score</div><div class="val" style="color:var(--yellow)">74</div><div class="sub">Good · BUY</div></div>
+      </div>
+    </div>
+    <div class="qas">
+      <div class="qa" onclick="switchTab('bills')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><div class="ql">Pay Bills</div></div>
+      <div class="qa" onclick="switchTab('split')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><div class="ql">Split</div></div>
+      <div class="qa" onclick="switchTab('score')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div class="ql">Score</div></div>
+    </div>
+    <div class="section-title">Recent Activity</div>
+    <div class="card" style="padding:0 16px">
+      <div class="aitem"><div class="ibox" style="background:var(--green-light)"><svg viewBox="0 0 24 24" style="stroke:var(--green)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><div class="an">Rent Payment</div><div class="ad">Mar 1 · Paid by Alex</div></div><div class="aa" style="color:var(--green)">-$1,200</div></div>
+      <div class="aitem"><div class="ibox" style="background:var(--blue-light)"><svg viewBox="0 0 24 24" style="stroke:var(--blue)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="an">Electric — ConEd</div><div class="ad">Feb 28 · Split with Jordan</div></div><div class="aa" style="color:var(--red)">-$87.50</div></div>
+      <div class="aitem"><div class="ibox" style="background:#E0F2FE"><svg viewBox="0 0 24 24" style="stroke:#0284C7"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div><div class="an">Water & Sewer</div><div class="ad">Feb 25 · Auto-paid</div></div><div class="aa" style="color:var(--red)">-$42.00</div></div>
+      <div class="aitem"><div class="ibox" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" style="stroke:var(--purple)"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div><div><div class="an">Internet — Optimum</div><div class="ad">Feb 20 · Paid by Jordan</div></div><div class="aa" style="color:var(--green)">+$54.99</div></div>
+    </div>
+  </div>
+
+  <!-- BILLS -->
+  <div id="tab-bills" class="page-content" style="display:none">
+    <div class="bsum"><h3>Total Due This Month</h3><div class="tot">$3,140</div><div class="mo">April 2025 · 123 Maple St, Unit 4B</div><div class="bprog"><div class="bprog-f" style="width:62%"></div></div><div class="bprog-t"><span>$1,947 paid</span><span>$1,193 remaining</span></div></div>
+    <div class="section-title">Bills Due</div>
+    <div class="card" style="padding:0 16px">
+      <div class="bitem"><div class="ibox" style="background:#FEF9C3"><svg viewBox="0 0 24 24" style="stroke:#CA8A04"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="bn">Rent</div><div class="bd">Due Apr 1 · M. Rodriguez</div></div><div><div class="bamt">$2,400</div><div class="bst" style="color:var(--yellow);font-weight:600">Due in 6 days</div></div></div>
+      <div class="bitem"><div class="ibox" style="background:var(--blue-light)"><svg viewBox="0 0 24 24" style="stroke:var(--blue)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="bn">Electric — ConEd</div><div class="bd">Due Apr 15 · Split 50/50</div></div><div><div class="bamt">$175</div><div class="bst" style="color:var(--green)">On track</div></div></div>
+      <div class="bitem"><div class="ibox" style="background:#E0F2FE"><svg viewBox="0 0 24 24" style="stroke:#0284C7"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div><div class="bn">Water & Sewer</div><div class="bd">Due Apr 20 · Auto-pay on</div></div><div><div class="bamt">$84</div><div class="bst" style="color:var(--green)">Auto-pay</div></div></div>
+      <div class="bitem"><div class="ibox" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" style="stroke:var(--purple)"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/></svg></div><div><div class="bn">Internet — Optimum</div><div class="bd">Due Apr 22 · Jordan pays</div></div><div><div class="bamt">$109.99</div><div class="bst" style="color:var(--muted)">Jordan owes you</div></div></div>
+      <div class="bitem"><div class="ibox" style="background:var(--red-light)"><svg viewBox="0 0 24 24" style="stroke:var(--red)"><path d="M12 22a7 7 0 007-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 007 7z"/></svg></div><div><div class="bn">Gas — Eversource</div><div class="bd">Due Apr 18 · Split 50/50</div></div><div><div class="bamt">$62</div><div class="bst" style="color:var(--red)">Overdue 2 days</div></div></div>
+      <div class="bitem"><div class="ibox" style="background:#F0FDF4"><svg viewBox="0 0 24 24" style="stroke:var(--green)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="bn">Renters Insurance</div><div class="bd">Due Apr 30 · Auto-pay on</div></div><div><div class="bamt">$18.50</div><div class="bst" style="color:var(--green)">Auto-pay</div></div></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="alert('Payment flow — connects to Synchrony payment rails in production')">Pay All Due Now</button>
+  </div>
+
+  <!-- SPLIT -->
+  <div id="tab-split" class="page-content" style="display:none">
+    <div class="shero"><h3>This Month's Split</h3><div class="samt">$3,140</div>
+      <div class="smem"><div class="savt" style="background:var(--yellow);color:var(--dark)">AZ</div><div class="sname">Alex (You)</div><div class="sshare">$1,570</div><div style="font-size:10px;color:var(--green);margin-left:8px;font-weight:600">Paid</div></div>
+      <div class="sdiv"></div>
+      <div class="smem"><div class="savt" style="background:#818CF8;color:white">JK</div><div class="sname">Jordan Kim</div><div class="sshare">$1,570</div><div style="font-size:10px;color:var(--yellow);margin-left:8px;font-weight:600">Pending</div></div>
+      <div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:10px;color:#9CA3AF;margin-bottom:4px"><span>Split progress</span><span>50% paid</span></div><div class="sbar"><div class="sbf" style="width:50%;background:var(--yellow)"></div></div></div>
+    </div>
+    <div class="section-title">Split Method</div>
+    <div class="sopts">
+      <div class="sopt selected" onclick="selSplit(this)"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><div class="st">50 / 50</div><div class="sd">Equal split</div></div>
+      <div class="sopt" onclick="selSplit(this)"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg><div class="st">By Income</div><div class="sd">Income-based</div></div>
+      <div class="sopt" onclick="selSplit(this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><div class="st">By Room</div><div class="sd">Room size</div></div>
+      <div class="sopt" onclick="selSplit(this)"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><div class="st">Custom</div><div class="sd">Set manually</div></div>
+    </div>
+    <div class="section-title">Breakdown</div>
+    <div class="card" style="padding:0 16px">
+      <div class="bitem"><div class="ibox" style="background:#FEF9C3"><svg viewBox="0 0 24 24" style="stroke:#CA8A04;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div><div class="bn">Rent</div><div class="bd">$2,400 total</div></div><div class="bamt">$1,200 each</div></div>
+      <div class="bitem"><div class="ibox" style="background:var(--blue-light)"><svg viewBox="0 0 24 24" style="stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="bn">Electric + Gas</div><div class="bd">$237 total</div></div><div class="bamt">$118.50 each</div></div>
+      <div class="bitem"><div class="ibox" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" style="stroke:var(--purple);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg></div><div><div class="bn">Internet</div><div class="bd">$110 total</div></div><div class="bamt">$55 each</div></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="alert('Reminder sent to Jordan!')">Send Reminder to Jordan</button>
+  </div>
+
+  <!-- SCORE -->
+  <div id="tab-score" class="page-content" style="display:none">
+    <div class="vcard"><div class="vtag">BUY · 74 / 100</div><div class="vtext">123 Maple St is priced 4.8% below market comps with strong school ratings and a declining crime trend. Solid entry-level opportunity in the Stamford corridor.</div></div>
+    <div class="ring-wrap"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="58" fill="none" stroke="#E5E7EB" stroke-width="10"/><circle cx="75" cy="75" r="58" fill="none" stroke="#F5A800" stroke-width="10" stroke-dasharray="364" stroke-dashoffset="95" stroke-linecap="round" transform="rotate(-90 75 75)"/><text x="75" y="70" text-anchor="middle" fill="#1A1A1A" font-size="34" font-weight="700" font-family="Sora">74</text><text x="75" y="90" text-anchor="middle" fill="#6B7280" font-size="12" font-family="Sora">/100 PropIQ</text></svg></div>
+    <div class="section-title">Category Scores</div>
+    <div class="scats">
+      <div class="scat"><div class="scn">Market</div><div class="scv" style="color:var(--green)">78</div><div class="scbar"><div class="scbf" style="width:78%;background:var(--green)"></div></div></div>
+      <div class="scat"><div class="scn">Location</div><div class="scv" style="color:var(--green)">82</div><div class="scbar"><div class="scbf" style="width:82%;background:var(--green)"></div></div></div>
+      <div class="scat"><div class="scn">Financials</div><div class="scv" style="color:var(--yellow)">71</div><div class="scbar"><div class="scbf" style="width:71%;background:var(--yellow)"></div></div></div>
+      <div class="scat"><div class="scn">Risk</div><div class="scv" style="color:var(--yellow)">65</div><div class="scbar"><div class="scbf" style="width:65%;background:var(--yellow)"></div></div></div>
+      <div class="scat"><div class="scn">Trajectory</div><div class="scv" style="color:var(--green)">80</div><div class="scbar"><div class="scbf" style="width:80%;background:var(--green)"></div></div></div>
+      <div class="scat"><div class="scn">Condition</div><div class="scv" style="color:var(--yellow)">60</div><div class="scbar"><div class="scbf" style="width:60%;background:var(--yellow)"></div></div></div>
+    </div>
+    <div class="section-title">Key Signals</div>
+    <div class="card" style="padding:12px 16px">
+      <div class="sigrow"><div class="sigdot" style="background:var(--green)"></div><div><div class="siglbl" style="color:var(--green)">Below market price</div><div class="sigbod">Listed 4.8% under comps — immediate equity opportunity.</div></div></div>
+      <div class="sigrow"><div class="sigdot" style="background:var(--green)"></div><div><div class="siglbl" style="color:var(--green)">Strong school district</div><div class="sigbod">Rated 8/10 — adds 12-15% to long-term value retention.</div></div></div>
+      <div class="sigrow"><div class="sigdot" style="background:var(--yellow)"></div><div><div class="siglbl" style="color:var(--yellow)">Moderate flood risk</div><div class="sigbod">FEMA Zone X — low risk, verify flood insurance cost.</div></div></div>
+      <div class="sigrow"><div class="sigdot" style="background:var(--green)"></div><div><div class="siglbl" style="color:var(--green)">Improving neighborhood</div><div class="sigbod">3 new development projects within 0.5 miles. Rising trajectory.</div></div></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+    <div class="nav-item" id="nav-bills" onclick="switchTab('bills')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Bills</span></div>
+    <div class="nav-item" id="nav-split" onclick="switchTab('split')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Split</span></div>
+    <div class="nav-item" id="nav-score" onclick="switchTab('score')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Score</span></div>
+  </nav>
+</div>
+
+<script>
+function showMain(){document.getElementById('ob').classList.remove('active');document.getElementById('app').classList.add('active')}
+function switchTab(t){['home','bills','split','score'].forEach(x=>{document.getElementById('tab-'+x).style.display=x===t?'block':'none';const n=document.getElementById('nav-'+x);if(n)n.classList.toggle('active',x===t)})}
+function selSplit(el){document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+</script>
+</body>
+</html>
